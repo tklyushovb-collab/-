@@ -3,246 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Цифровые права — мини-тест перед входом в мессенджер</title>
+<title>Цифровые права — мини-тест</title>
 <style>
 :root{--bg:#08111f;--panel:#111f33;--panel2:#172941;--line:#29415e;--text:#eef6ff;--muted:#a9bdd3;--cyan:#38d5e8;--green:#4ade80;--yellow:#facc15;--red:#fb7185}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0%,#12304b 0,transparent 35%),radial-gradient(circle at 90% 70%,#102b36 0,transparent 30%),var(--bg);line-height:1.6}
-header{position:sticky;top:0;z-index:10;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-nav{max-width:1100px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:.3px;font-size:19px}.logo span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:15px}nav a:hover{color:var(--cyan)}
-main{max-width:1100px;margin:auto;padding:30px 22px 70px}.hero{padding:55px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0%,#12304b 0,transparent 35%),radial-gradient(circle at 90% 70%,#102b36 0,transparent 30%),var(--bg);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav{max-width:1040px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.3px;font-size:19px}
+.logo span{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-badge{font-size:12px;color:var(--green);background:#12372e;border:1px solid #267451;padding:6px 11px;border-radius:999px;font-weight:700}
+main{max-width:1040px;width:100%;margin:auto;padding:34px 22px 60px;flex:1}
 .kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-1.5px}h1 span{color:var(--cyan)}h2{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:8px 0 12px}h3{margin:0 0 8px;font-size:19px}
-p{color:var(--muted);margin:8px 0 14px}.hero-card,.card,.quizbox{background:linear-gradient(145deg,#142740,#0e1b2e);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0003}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #28634e;background:#12392d;color:#9cf2c0;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.5px}
-.shield{width:125px;height:145px;margin:12px auto 20px;display:grid;place-items:center;clip-path:polygon(50% 0,94% 16%,87% 68%,50% 100%,13% 68%,6% 16%);background:linear-gradient(145deg,#36d9e8,#2563eb);font-size:58px;filter:drop-shadow(0 10px 24px #22d3ee55)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#0b1728;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat b{display:block;color:var(--cyan);font-size:21px}.stat small{color:var(--muted);font-size:11px}
-section{padding:38px 0;scroll-margin-top:85px}.section-head{margin-bottom:20px}.section-head p{max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.three{grid-template-columns:repeat(3,1fr)}.card{padding:21px}.number{font-size:12px;color:var(--cyan);font-weight:900;letter-spacing:1px}.icon{font-size:28px;margin-bottom:8px}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}.compare .card{border-top:3px solid var(--cyan)}.compare .card:last-child{border-top-color:var(--yellow)}
-ul{padding-left:20px;color:var(--muted)}li{margin:7px 0}.good{color:var(--green)}.warn{color:var(--yellow)}
-.mock{background:#091523;border:1px solid #31506e;border-radius:16px;padding:18px;margin-top:16px}.mocktop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:10px}.mock button,.answer{width:100%;text-align:left;background:#142941;border:1px solid #34516f;color:var(--text);padding:13px 15px;border-radius:11px;margin:7px 0;cursor:pointer;font:inherit}.mock button:hover,.answer:hover{border-color:var(--cyan);background:#193651}.mock .selected{border-color:var(--green);background:#12372e}
-.steps{counter-reset:step}.step{position:relative;padding-left:65px;min-height:60px;margin:18px 0}.step:before{counter-increment:step;content:"0" counter(step);position:absolute;left:0;top:0;color:var(--cyan);font-weight:900;font-size:23px}
-.quizbox{max-width:800px}.progress{height:8px;background:#25364c;border-radius:20px;overflow:hidden;margin:16px 0 22px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#4ade80);transition:width .3s}.qmeta{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:1px}.feedback{padding:13px 15px;border-radius:12px;margin-top:12px;display:none}.feedback.ok{display:block;background:#12372e;border:1px solid #267451;color:#b8f7d0}.feedback.no{display:block;background:#3a2029;border:1px solid #854052;color:#ffd0d8}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}.primary{background:var(--cyan);color:#06202a}.secondary{background:#203650;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-.result{display:none;text-align:center;padding:24px}.result strong{font-size:42px;color:var(--green)}.tag{display:inline-block;background:#18384b;color:#9defff;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800}
-footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:760px){.hero,.grid,.three,.compare{grid-template-columns:1fr}.hero{padding-top:35px}.stats{grid-template-columns:1fr 1fr 1fr}nav{align-items:flex-start}nav div:last-child{display:flex;flex-wrap:wrap;gap:8px}nav a{margin:0 10px 0 0}}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:8px 0 10px;letter-spacing:-1px}
+h1 span{color:var(--cyan)}
+h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:6px 0 10px}
+h3{margin:0 0 8px;font-size:19px}
+p{color:var(--muted);margin:8px 0 14px}
+.card,.quizbox{background:linear-gradient(145deg,#142740,#0e1b2e);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0003}
+.quiz-head{margin-bottom:22px}
+.quiz-head p{max-width:680px}
+.reg-wrap{max-width:540px;margin:0 auto 22px}
+.quizbox{max-width:800px;margin:0 auto}
+.progress{height:8px;background:#25364c;border-radius:20px;overflow:hidden;margin:16px 0 22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#4ade80);transition:width .3s}
+.qmeta{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:1px}
+.answer{width:100%;text-align:left;background:#142941;border:1px solid #34516f;color:var(--text);padding:13px 15px;border-radius:11px;margin:7px 0;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.answer:hover:not(:disabled){border-color:var(--cyan);background:#193651}
+.answer.selected{border-color:var(--green);background:#12372e}
+.feedback{padding:13px 15px;border-radius:12px;margin-top:12px;display:none}
+.feedback.ok{display:block;background:#12372e;border:1px solid #267451;color:#b8f7d0}
+.feedback.no{display:block;background:#3a2029;border:1px solid #854052;color:#ffd0d8}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;font:inherit}
+.primary{background:var(--cyan);color:#06202a}
+.secondary{background:#203650;color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:28px 24px}
+.result strong{font-size:44px;color:var(--green);display:block;margin:8px 0 12px}
+.cloud-note{font-size:12px;margin-top:14px;text-align:center}
+/* Модальное окно входа администратора */
+.modal-backdrop{position:fixed;inset:0;background:#040a14c7;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:420px;background:linear-gradient(145deg,#142740,#0e1b2e);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 70px #0009;position:relative}
+.modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.close-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1}
+.close-btn:hover{color:var(--text);border-color:var(--cyan)}
+label{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+input{width:100%;margin:6px 0 4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#091523;color:var(--text);font:inherit}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted);font-size:13px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><nav><div class="logo">🛡️ ЦИФРОВЫЕ<span> ПРАВА</span></div><div><a href="#problem">Проблема</a><a href="#idea">Идея</a><a href="#pros">Плюсы и минусы</a><a href="#quiz">Мини-тест</a></div></nav></header>
+<header>
+  <nav>
+    <div class="logo">🛡️ ЦИФРОВЫЕ<span> ПРАВА</span></div>
+    <div class="nav-actions">
+      <span class="admin-badge" id="adminStatusBadge" style="display:none">Администратор</span>
+      <button class="secondary" id="openAdminModalBtn" type="button">Вход для админа</button>
+      <button class="secondary" id="adminLogout" type="button" style="display:none">Выйти</button>
+    </div>
+  </nav>
+</header>
+
 <main>
-<section class="hero" id="top">
- <div><div class="kicker">Проект ОПД • 5 класс • цифровая безопасность</div>
- <h1>Нужен ли <span>экзамен</span> перед входом в мессенджер?</h1>
- <p>Идея обязательного обучающего мини-теста при регистрации в электронной почте и социальных сетях. Несколько простых вопросов помогут вспомнить главные правила безопасности до начала общения.</p>
- <div class="status">● СТАТУС: ЗАЩИЩЁН &nbsp; • &nbsp; ЭКЗАМЕН: 5/5</div>
- <div class="stats"><div class="stat"><b>1–2 мин</b><small>на прохождение</small></div><div class="stat"><b>3–5</b><small>коротких вопросов</small></div><div class="stat"><b>5 класс</b><small>автор проекта</small></div></div></div>
- <div class="hero-card"><div class="shield">✓</div><div style="text-align:center"><span class="tag">ДОПУСК: МЕССЕНДЖЕРЫ И ПОЧТА</span><h3 style="margin-top:13px">Сначала безопасность — потом общение</h3><p>Надёжный пароль · Коды СМС в секрете · Приватность включена</p></div></div>
-</section>
-<section id="problem"><div class="section-head"><div class="kicker">02 / В чём проблема?</div><h2>Регистрация занимает минуту, но правила знают не все</h2><p>В интернете можно создать аккаунт почти мгновенно — без проверки знаний о безопасном поведении.</p></div>
- <div class="compare"><div class="card"><div class="icon">🚦</div><h3>На дороге</h3><p>Чтобы управлять автомобилем, нужно выучить правила дорожного движения и сдать экзамен.</p><ul><li class="good">✓ Водитель знает знаки и опасности</li></ul></div><div class="card"><div class="icon">📱</div><h3>В интернете</h3><p>Завести почту или мессенджер может любой — часто без проверки правил безопасности.</p><ul><li class="warn">✕ Новички могут сразу попасть в ловушки</li></ul></div></div>
- <div class="grid three" style="margin-top:16px"><div class="card"><div class="icon">🎭</div><h3>Обман с кодами</h3><p>Мошенники пытаются выманить коды из СМС.</p></div><div class="card"><div class="icon">👤</div><h3>Незнакомцы</h3><p>Открытый профиль привлекает нежелательные сообщения.</p></div><div class="card"><div class="icon">🔗</div><h3>Опасные ссылки</h3><p>В письмах и сообщениях могут присылать вредоносные ссылки.</p></div></div>
-</section>
-<section id="idea"><div class="section-head"><div class="kicker">03 / Наше решение</div><h2>Мини-тест при регистрации</h2><p>Короткая проверка знаний перед началом общения в новом приложении.</p></div>
- <div class="grid"><div class="card"><div class="number">ШАГ 1</div><h3>Создание аккаунта</h3><p>Пользователь вводит необходимые данные для регистрации.</p></div><div class="card"><div class="number">ШАГ 2</div><h3>Мини-тест</h3><p>Отвечает на 3–5 простых вопросов о безопасности.</p></div></div>
- <div class="mock"><div class="mocktop"><span>РЕГИСТРАЦИЯ • ШАГ 2 ИЗ 2</span><span>МИНИ-ТЕСТ</span></div><h3 style="margin-top:15px">Друг просит прислать код из СМС. Что сделаешь?</h3><button class="selected" type="button">● Никому не скажу!</button><button type="button">○ Отправлю код</button><p style="font-size:13px">После успешного прохождения можно начать общение.</p></div>
- <div class="grid three" style="margin-top:16px"><div class="card"><h3>🔐 Надёжный пароль</h3><p>Не использовать имя и простые комбинации вроде 123456.</p></div><div class="card"><h3>🤫 Секретность кодов</h3><p>Не сообщать коды даже тем, кто представляется администратором игры или сотрудником банка.</p></div><div class="card"><h3>⚙️ Приватность</h3><p>Скрыть номер телефона и ограничить добавление в незнакомые чаты.</p></div></div>
-</section>
-<section id="pros"><div class="section-head"><div class="kicker">04 / Оценка идеи</div><h2>Плюсы и сложности</h2><p>У обязательного теста есть преимущества, но важно сделать его коротким и понятным.</p></div>
- <div class="grid"><div class="card"><div class="icon good">✓</div><h3>Меньше обманутых людей</h3><p>Дети и пожилые люди узнают главные уловки мошенников ещё до первой переписки.</p></div><div class="card"><div class="icon good">✓</div><h3>Защита с первой минуты</h3><p>Пользователь сможет сразу настроить приватность профиля и номера телефона.</p></div><div class="card"><div class="icon good">✓</div><h3>Полезная привычка</h3><p>Цифровая безопасность станет такой же привычной, как пристёгивание ремня в машине.</p></div><div class="card"><div class="icon warn">!</div><h3>Можно прокликать</h3><p>Некоторые будут выбирать ответы наугад, чтобы быстрее попасть в чат.</p></div><div class="card"><div class="icon warn">!</div><h3>Сложно для пожилых людей</h3><p>Длинный или запутанный тест может затруднить регистрацию.</p></div><div class="card"><div class="icon warn">!</div><h3>Лишнее время</h3><p>Обязательная проверка может раздражать, если нужно срочно отправить сообщение.</p></div></div>
-</section>
-<section id="format"><div class="section-head"><div class="kicker">05 / Как сделать интереснее?</div><h2>Мини-игра вместо скучной проверки</h2></div>
- <div class="grid three"><div class="card"><div class="number">01</div><h3>Комикс и ситуации</h3><p>Короткие истории из жизни: «Незнакомец обещает приз в игре. Что ты сделаешь?»</p></div><div class="card"><div class="number">02</div><h3>Всего 1–2 минуты</h3><p>Не больше 3–5 вопросов, крупный шрифт и понятные подсказки при ошибке.</p></div><div class="card"><div class="number">03</div><h3>Награда за прохождение</h3><p>Значок «Защищённый профиль» или бесплатный набор стикеров.</p></div></div>
-</section>
-<section id="roi"><div class="section-head"><div class="kicker">06 / От школьного проекта — к закону</div><h2>Идея для портала РОИ</h2><p>Проект можно предложить для обсуждения на сайте «Российская общественная инициатива» (roi.ru).</p></div>
- <div class="grid three"><div class="card"><div class="number">1. ПРОБЛЕМА</div><p>Регистрация в сети занимает минуту, а дети и пожилые люди могут не знать правил безопасности.</p></div><div class="card"><div class="number">2. РЕШЕНИЕ</div><p>Встроить игровой мини-тест из 3–5 вопросов с подсказками. Прохождение займёт около двух минут.</p></div><div class="card"><div class="number">3. РЕЗУЛЬТАТ</div><p>Пользователи будут лучше защищать личные страницы и почту с первой минуты.</p></div></div>
- <div class="card" style="margin-top:16px"><h3>Как подать идею государству?</h3><p>Согласно плану проекта, инициативу на roi.ru могут отправить взрослые — родители или учителя — через «Госуслуги». В презентации указано, что при наборе 100&nbsp;000 голосов инициативу рассмотрит Правительство РФ.</p></div>
-</section>
-<section id="cloudSetup"><div class="section-head"><div class="kicker">СИНХРОНИЗАЦИЯ МЕЖДУ УСТРОЙСТВАМИ</div><h2>Подключение общей облачной базы</h2><p>Чтобы результаты с разных телефонов и компьютеров попадали в один журнал, сайту нужна облачная база данных. В этой версии используется Supabase.</p></div>
- <div class="card">
-  <h3>Настройка подключения (один раз)</h3>
-  <ol class="steps">
-   <li>Создай бесплатный проект на <a href="https://supabase.com" target="_blank" rel="noopener" style="color:var(--cyan)">supabase.com</a>.</li>
-   <li>В настройках проекта открой <b>Project Settings → API</b>. Скопируй Project URL и ключ <b>anon / publishable</b>.</li>
-   <li>В коде этого HTML найди строки <code>sb_publishable_ZeiJlLj-Hg8gxLgwKVRGuQ_Zc04ZemjL</code> и <code>sb_publishable_ZeiJlLj-Hg8gxLgwKVRGuQ_Zc04Zemj</code> и замени их своими значениями. Ключ service_role сюда вставлять нельзя.</li>
-   <li>В Supabase открой <b>SQL Editor</b>, вставь SQL-инструкцию ниже и нажми Run.</li>
-   <li>В <b>Authentication → Users</b> создай пользователя администратора с почтой и паролем. Затем выполни второй SQL-запрос ниже, подставив его User UID.</li>
-   <li>Сохрани HTML и размести его на HTTPS-хостинге (например, GitHub Pages или Netlify). Открывай одну и ту же опубликованную страницу на всех устройствах.</li>
-  </ol>
-  <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--cyan);font-weight:800">SQL: создать таблицы и правила доступа</summary>
-   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#091523;padding:14px;border-radius:12px;color:#d9eaff;font-size:12px">create table if not exists public.quiz_results (
-  id bigint generated by default as identity primary key,
-  participant_name text not null,
-  score integer not null check (score between 0 and 5),
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.quiz_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade
-);
-
-alter table public.quiz_results enable row level security;
-alter table public.quiz_admins enable row level security;
-
-create policy "Anyone can submit a quiz result"
-on public.quiz_results for insert to anon, authenticated
-with check (
-  char_length(participant_name) between 1 and 24
-  and score between 0 and 5
-);
-
-create policy "Only listed admins can read results"
-on public.quiz_results for select to authenticated
-using (exists (
-  select 1 from public.quiz_admins
-  where quiz_admins.user_id = auth.uid()
-));
-
-create policy "Admins can read their own admin record"
-on public.quiz_admins for select to authenticated
-using (user_id = auth.uid());
-
--- После создания пользователя администратора:
--- замени UUID ниже на его User UID из Authentication → Users
-insert into public.quiz_admins (user_id)
-values ('72802fd4-78ac-49fe-92ec-f8d5881ac533');</pre>
-  </details>
-  <p style="font-size:12px;margin-top:12px"><b>Важно:</b> публичный anon-ключ предназначен для браузера, но service_role-ключ нельзя публиковать. Никнеймы и результаты будут храниться в проекте Supabase. Не собирай настоящие имена, телефоны или другие личные данные.</p>
-  <p id="cloudStatus" style="font-size:13px;color:var(--yellow)">Облачная база ещё не настроена — синхронизация пока не работает.</p>
- </div>
-</section>
-<section id="quiz"><div class="section-head"><div class="kicker">Интерактив с классом</div><h2>Проверь себя: 5 ситуаций из интернета</h2><p>Выбери один вариант ответа. После каждого вопроса появится объяснение.</p></div>
-
- <div class="grid" style="margin-bottom:18px">
-  <div class="card" id="registration">
-   <div class="kicker">УЧАСТНИК ТЕСТА</div><h3>Мини-регистрация</h3>
-   <p>Введи только имя или вымышленный ник. Не указывай пароль, телефон или другие личные данные.</p>
-   <label for="nickname" style="display:block;color:var(--muted);font-size:13px">Имя / ник</label>
-   <input id="nickname" maxlength="24" autocomplete="off" placeholder="Например, КиберКот" style="width:100%;margin:7px 0 10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#091523;color:var(--text);font:inherit">
-   <button class="primary" id="registerBtn" type="button">Зарегистрироваться и начать</button>
-   <p id="regMessage" style="font-size:12px;margin-top:10px"></p>
+  <div class="quiz-head">
+    <div class="kicker">Мини-тест • Цифровая безопасность</div>
+    <h1>Проверь себя: <span>5 ситуаций</span> из интернета</h1>
+    <p>Введи имя или ник, выбери один вариант ответа в каждом вопросе и посмотри объяснение.</p>
   </div>
-  <div class="card">
-   <div class="kicker">ПРОФИЛЬ АДМИНИСТРАТОРА</div><h3>Просмотр результатов</h3>
-   <p>Войди с учётной записью администратора. Результаты будут загружаться из общей облачной базы.</p>
-   <label for="adminEmail" style="display:block;color:var(--muted);font-size:13px">Электронная почта администратора</label>
-   <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com" style="width:100%;margin:7px 0 10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#091523;color:var(--text);font:inherit">
-   <label for="adminPassword" style="display:block;color:var(--muted);font-size:13px">Пароль</label>
-   <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль администратора" style="width:100%;margin:7px 0 10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#091523;color:var(--text);font:inherit">
-   <button class="secondary" id="adminBtn" type="button">Войти в профиль</button>
-   <p id="adminMessage" style="font-size:12px;margin-top:10px"></p>
+
+  <div class="reg-wrap">
+    <div class="card" id="registration">
+      <div class="kicker">Участник теста</div>
+      <h3>Мини-регистрация</h3>
+      <p>Укажи только имя или вымышленный ник. Не вводи пароль, телефон или другие личные данные.</p>
+      <label for="nickname">Имя / ник</label>
+      <input id="nickname" maxlength="24" autocomplete="off" placeholder="Например, КиберКот">
+      <div class="controls" style="margin-top:14px">
+        <button class="primary" id="registerBtn" type="button">Начать тест</button>
+      </div>
+      <p id="regMessage" style="font-size:12px;color:var(--yellow);margin-top:10px"></p>
+    </div>
   </div>
- </div>
- <div class="card" id="adminPanel" style="display:none;margin-bottom:18px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="kicker">АДМИНИСТРАТОР</div><h3>Журнал результатов</h3></div><button class="secondary" id="adminLogout" type="button">Выйти</button></div>
-  <p id="adminSummary">Пока нет завершённых попыток.</p>
-  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left"><thead><tr style="color:var(--cyan)"><th style="padding:9px;border-bottom:1px solid var(--line)">Участник</th><th style="padding:9px;border-bottom:1px solid var(--line)">Результат</th><th style="padding:9px;border-bottom:1px solid var(--line)">Дата</th></tr></thead><tbody id="resultsRows"></tbody></table></div>
-  <button class="secondary" id="refreshResults" type="button" style="margin-top:14px">Обновить результаты</button>
-  <p style="font-size:11px">Журнал загружается из облачной базы данных. Он доступен администраторам с разных устройств.</p>
- </div>
- <div class="quizbox" id="quizbox" style="display:none"><div class="qmeta" id="qmeta">ВОПРОС 1 ИЗ 5</div><div class="progress"><span id="bar"></span></div><h3 id="question"></h3><div id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><button class="primary" id="next" disabled>Следующий вопрос →</button><button class="secondary" id="restart" style="display:none">Пройти заново</button></div></div>
- <div class="quizbox result" id="result"><div class="kicker">ТЕСТ ЗАВЕРШЁН</div><h2>Твой результат</h2><strong id="score">0/5</strong><p id="resulttext"></p><button class="primary" onclick="restartQuiz()">Пройти ещё раз</button></div>
-</section>
+
+  <div class="card" id="adminPanel" style="display:none;margin-bottom:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <div class="kicker">Администратор</div>
+        <h3>Журнал результатов</h3>
+      </div>
+      <button class="secondary" id="refreshResults" type="button">Обновить</button>
+    </div>
+    <p id="adminSummary">Пока нет загруженных попыток.</p>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left">
+        <thead>
+          <tr style="color:var(--cyan)">
+            <th style="padding:9px;border-bottom:1px solid var(--line)">Участник</th>
+            <th style="padding:9px;border-bottom:1px solid var(--line)">Результат</th>
+            <th style="padding:9px;border-bottom:1px solid var(--line)">Дата</th>
+          </tr>
+        </thead>
+        <tbody id="resultsRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="quizbox" id="quizbox" style="display:none">
+    <div class="qmeta" id="qmeta">ВОПРОС 1 ИЗ 5</div>
+    <div class="progress"><span id="bar"></span></div>
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="controls">
+      <button class="primary" id="next" disabled>Следующий вопрос →</button>
+      <button class="secondary" id="restart" style="display:none">Пройти заново</button>
+    </div>
+  </div>
+
+  <div class="quizbox result" id="result">
+    <div class="kicker">Тест завершён</div>
+    <h2>Твой результат</h2>
+    <strong id="score">0/5</strong>
+    <p id="resulttext"></p>
+    <button class="primary" type="button" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+
+  <p id="cloudStatus" class="cloud-note" style="color:var(--yellow)"></p>
 </main>
-<footer>Проект по дисциплине «Основы проектной деятельности» (ОПД) • Тема: «Цифровые права» • 5 класс</footer>
+
+<!-- Модальное окно входа в профиль администратора -->
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="kicker">Профиль администратора</div>
+        <h3 id="adminModalTitle" style="margin:4px 0 0">Вход в журнал</h3>
+      </div>
+      <button class="close-btn" id="closeAdminModalBtn" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p style="font-size:13px">Войди с учётной записью администратора, чтобы просмотреть результаты из облачной базы.</p>
+    <label for="adminEmail">Электронная почта</label>
+    <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
+    <label for="adminPassword">Пароль</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль администратора">
+    <div class="controls" style="margin-top:16px">
+      <button class="primary" id="adminBtn" type="button" style="width:100%">Войти</button>
+    </div>
+    <p id="adminMessage" style="font-size:12px;margin-top:10px;color:var(--yellow)"></p>
+  </div>
+</div>
+
+<footer>Мини-тест «Цифровые права»</footer>
+
 <script>
-const questions=[
-{q:"В мессенджер пишет «Администратор игры»: «Ты выиграл 5000 робуксов! Чтобы забрать приз, перешли код из СМС». Что сделаешь?",a:["А. Быстро отправлю код, пока приз не забрали!","Б. Ничего не отправлю, заблокирую и расскажу родителям.","В. Отправлю код, но попрошу скриншот приза."],correct:1,why:"Правильно — Б. Никому нельзя сообщать коды из СМС. Настоящая служба поддержки не должна просить их у тебя."},
-{q:"С аккаунта друга пришло сообщение: «Проголосуй за мою сестру в конкурсе», хотя друг обычно пишет совсем иначе. Что делать?",a:["А. Перейду по ссылке и введу свой пароль.","Б. Перешлю ссылку в общий чат класса.","В. Позвоню другу или напишу ему другим способом."],correct:2,why:"Правильно — В. Аккаунт друга могли взломать. Проверь сообщение через другой способ связи и не вводи пароль по подозрительной ссылке."},
-{q:"Какой вариант лучше выбрать для нового пароля?",a:["А. Длинную уникальную фразу с разными символами.","Б. Своё имя и год рождения.","В. 12345678."],correct:0,why:"Правильно — А. Пароль должен быть длинным и уникальным. Не используй имя, дату рождения и простые последовательности."},
-{q:"Что лучше настроить в новом мессенджере, чтобы незнакомцы не могли свободно находить тебя и добавлять в группы?",a:["А. Написать номер телефона в статусе профиля.","Б. Скрыть номер телефона и ограничить добавление в группы.","В. Оставить все настройки как есть."],correct:1,why:"Правильно — Б. Настройки приватности помогают ограничить доступ незнакомцев к твоему профилю."},
-{q:"На почту пришло письмо: «Ваш аккаунт удалят через 10 минут! Срочно подтвердите пароль по ссылке!» Что делать?",a:["А. Испугаюсь и быстро введу пароль по ссылке.","Б. Отвечу на письмо и попрошу подождать.","В. Не буду спешить, не открою ссылку и покажу письмо взрослому."],correct:2,why:"Правильно — В. Мошенники часто торопят и пугают. Не переходи по подозрительной ссылке и обратись к взрослому."}
+const questions = [
+  {q:"В мессенджер пишет «Администратор игры»: «Ты выиграл 5000 робуксов! Чтобы забрать приз, перешли код из СМС». Что сделаешь?",a:["А. Быстро отправлю код, пока приз не забрали!","Б. Ничего не отправлю, заблокирую и расскажу родителям.","В. Отправлю код, но попрошу скриншот приза."],correct:1,why:"Правильно — Б. Никому нельзя сообщать коды из СМС. Настоящая служба поддержки не должна просить их у тебя."},
+  {q:"С аккаунта друга пришло сообщение: «Проголосуй за мою сестру в конкурсе», хотя друг обычно пишет совсем иначе. Что делать?",a:["А. Перейду по ссылке и введу свой пароль.","Б. Перешлю ссылку в общий чат класса.","В. Позвоню другу или напишу ему другим способом."],correct:2,why:"Правильно — В. Аккаунт друга могли взломать. Проверь сообщение через другой способ связи и не вводи пароль по подозрительной ссылке."},
+  {q:"Какой вариант лучше выбрать для нового пароля?",a:["А. Длинную уникальную фразу с разными символами.","Б. Своё имя и год рождения.","В. 12345678."],correct:0,why:"Правильно — А. Пароль должен быть длинным и уникальным. Не используй имя, дату рождения и простые последовательности."},
+  {q:"Что лучше настроить в новом мессенджере, чтобы незнакомцы не могли свободно находить тебя и добавлять в группы?",a:["А. Написать номер телефона в статусе профиля.","Б. Скрыть номер телефона и ограничить добавление в группы.","В. Оставить все настройки как есть."],correct:1,why:"Правильно — Б. Настройки приватности помогают ограничить доступ незнакомцев к твоему профилю."},
+  {q:"На почту пришло письмо: «Ваш аккаунт удалят через 10 минут! Срочно подтвердите пароль по ссылке!» Что делать?",a:["А. Испугаюсь и быстро введу пароль по ссылке.","Б. Отвечу на письмо и попрошу подождать.","В. Не буду спешить, не открою ссылку и покажу письмо взрослому."],correct:2,why:"Правильно — В. Мошенники часто торопят и пугают. Не переходи по подозрительной ссылке и обратись к взрослому."}
 ];
-let index=0,score=0,answered=false;
-const $=id=>document.getElementById(id);
-function render(){answered=false;const item=questions[index];$("qmeta").textContent=`ВОПРОС ${index+1} ИЗ ${questions.length}`;$("bar").style.width=`${index/questions.length*100}%`;$("question").textContent=item.q;$("answers").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"Показать результат":"Следующий вопрос →";
-item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});}
-function choose(choice,button){if(answered)return;answered=true;const item=questions[index];const buttons=[...$("answers").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("selected")});const ok=choice===item.correct;if(ok)score++;$("feedback").className="feedback "+(ok?"ok":"no");$("feedback").textContent=(ok?"✓ Верно! ":"✕ Не совсем. ")+item.why;$("next").disabled=false;$("bar").style.width=`${(index+1)/questions.length*100}%`;}
-$("next").onclick=()=>{if(index<questions.length-1){index++;render()}else showResult()};
-function showResult(){$("quizbox").style.display="none";$("result").style.display="block";$("score").textContent=`${score}/5`;$("resulttext").textContent=score===5?"Отлично! Ты знаешь основные правила цифровой безопасности.":score>=3?"Хороший результат! Повтори объяснения к вопросам, где были ошибки.":"Повтори правила безопасности и попробуй ещё раз. Не сообщай коды и проверяй подозрительные сообщения.";}
-function restartQuiz(){index=0;score=0;$("result").style.display="none";$("quizbox").style.display="block";render()}
+
+let index = 0, score = 0, answered = false, currentParticipant = "";
+const $ = id => document.getElementById(id);
+
+function render(){
+  answered = false;
+  const item = questions[index];
+  $("qmeta").textContent = `ВОПРОС ${index + 1} ИЗ ${questions.length}`;
+  $("bar").style.width = `${index / questions.length * 100}%`;
+  $("question").textContent = item.q;
+  $("answers").innerHTML = "";
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("next").disabled = true;
+  $("next").textContent = index === questions.length - 1 ? "Показать результат" : "Следующий вопрос →";
+  item.a.forEach((answer, i) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    b.type = "button";
+    b.textContent = answer;
+    b.onclick = () => choose(i, b);
+    $("answers").appendChild(b);
+  });
+}
+
+function choose(choice){
+  if(answered) return;
+  answered = true;
+  const item = questions[index];
+  const buttons = [...$("answers").children];
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if(i === item.correct) b.classList.add("selected");
+  });
+  const ok = choice === item.correct;
+  if(ok) score++;
+  $("feedback").className = "feedback " + (ok ? "ok" : "no");
+  $("feedback").textContent = (ok ? "✓ Верно! " : "✕ Не совсем. ") + item.why;
+  $("next").disabled = false;
+  $("bar").style.width = `${(index + 1) / questions.length * 100}%`;
+}
+
+$("next").onclick = () => {
+  if(index < questions.length - 1){
+    index++;
+    render();
+  } else {
+    showResult();
+  }
+};
+
+function showResult(){
+  $("quizbox").style.display = "none";
+  $("result").style.display = "block";
+  $("score").textContent = `${score}/5`;
+  $("resulttext").textContent = score === 5
+    ? "Отлично! Ты знаешь основные правила цифровой безопасности."
+    : score >= 3
+      ? "Хороший результат! Повтори объяснения к вопросам, где были ошибки."
+      : "Повтори правила безопасности и попробуй ещё раз. Не сообщай коды и проверяй подозрительные сообщения.";
+  saveCloudResult(currentParticipant || "Участник", score);
+}
+
+function restartQuiz(){
+  index = 0;
+  score = 0;
+  $("result").style.display = "none";
+  $("quizbox").style.display = "none";
+  $("registration").parentElement.style.display = "block";
+  $("nickname").value = currentParticipant;
+  render();
+}
 
 render();
-// Для синхронизации укажи URL и anon/publishable key своего проекта Supabase.
+
+// Supabase
 const SUPABASE_URL = "https://sqjbtdcgrcperguajgmb.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_ZeiJlLj-Hg8gxLgwKVRGuQ_Zc04Zemj";
-const cloudReady=SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ВСТАВЬТЕ") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("ВСТАВЬТЕ");
-const db=cloudReady && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
-let currentParticipant="";
-const setCloudStatus=(message,good=false)=>{const el=$("cloudStatus");if(el){el.textContent=message;el.style.color=good?"var(--green)":"var(--yellow)"}};
-if(db)setCloudStatus("Подключение к облачной базе настроено. Результаты будут синхронизироваться.",true);
-async function saveCloudResult(name,points){
- if(!db){setCloudStatus("Не настроена облачная база. Результат показан на экране, но не синхронизирован.");return}
- const {error}=await db.from("quiz_results").insert({participant_name:name,score:points});
- if(error){setCloudStatus("Не удалось сохранить результат: "+error.message);console.error(error)}
- else setCloudStatus("Результат сохранён в облаке. Его можно увидеть с другого устройства.",true);
-}
-async function loadCloudResults(){
- if(!db){$("adminSummary").textContent="Сначала настрой подключение Supabase в разделе выше.";return}
- const {data,error}=await db.from("quiz_results").select("participant_name,score,created_at").order("created_at",{ascending:false}).limit(500);
- if(error){$("adminSummary").textContent="Ошибка загрузки: "+error.message;return}
- $("resultsRows").innerHTML="";
- (data||[]).forEach(item=>{
-  const tr=document.createElement("tr");
-  const values=[item.participant_name,`${item.score}/5`,new Date(item.created_at).toLocaleString("ru-RU")];
-  values.forEach(value=>{const td=document.createElement("td");td.textContent=value;td.style.padding="9px";td.style.borderBottom="1px solid var(--line)";tr.appendChild(td)});
-  $("resultsRows").appendChild(tr);
- });
- $("adminSummary").textContent=`Всего показано результатов: ${(data||[]).length}${(data||[]).length===500?" (последние 500)":""}`;
-}
-$("registerBtn").addEventListener("click",()=>{
- const nick=$("nickname").value.trim();
- if(!nick){$("regMessage").textContent="Сначала введи имя или ник.";return}
- currentParticipant=nick.slice(0,24);
- $("registration").style.display="none";
- $("quizbox").style.display="block";
- $("regMessage").textContent="";
- render();
-});
-$("adminBtn").addEventListener("click",async()=>{
- if(!db){$("adminMessage").textContent="Сначала настрой Supabase по инструкции выше.";return}
- const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
- if(!email||!password){$("adminMessage").textContent="Введи почту и пароль администратора.";return}
- $("adminBtn").disabled=true;$("adminMessage").textContent="Проверяем доступ…";
- const {error}=await db.auth.signInWithPassword({email,password});
- $("adminBtn").disabled=false;
- if(error){$("adminMessage").textContent="Не удалось войти: "+error.message;$("adminPanel").style.display="none";return}
- $("adminMessage").textContent="Вход выполнен. Проверяем права администратора…";
- await loadCloudResults();
- // RLS разрешает чтение только UID, добавленным в таблицу quiz_admins.
- const {data:me}=await db.auth.getUser();
- const {data:adminRow,error:adminError}=await db.from("quiz_admins").select("user_id").eq("user_id",me.user.id).maybeSingle();
- if(adminError||!adminRow){
-  $("adminMessage").textContent =
-    "Ошибка проверки: " + (adminError?.message || "Запись администратора не найдена");
-  console.log("Admin check:", {adminError, adminRow, userId: me?.user?.id});
-  $("adminPanel").style.display="none";
-  return;
-}
- $("adminMessage").textContent="Доступ администратора разрешён.";
- $("adminPanel").style.display="block";
- await loadCloudResults();
-});
-$("adminLogout").addEventListener("click",async()=>{
- if(db)await db.auth.signOut();
- $("adminPanel").style.display="none";$("adminPassword").value="";
- $("adminMessage").textContent="Вы вышли из профиля администратора.";
-});
-$("refreshResults").addEventListener("click",loadCloudResults);
-const originalShowResult=showResult;
-showResult=function(){
- originalShowResult();
- saveCloudResult(currentParticipant||"Участник",score);
+const SUPABASE_ANON_KEY = "sb_publishable_ZeiJlLj-Hg8gxLgwKVRGuQ_Zc04Zemj";
+const cloudReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ВСТАВЬТЕ") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("ВСТАВЬТЕ");
+const db = cloudReady && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const setCloudStatus = (message, good = false) => {
+  const el = $("cloudStatus");
+  if(el){
+    el.textContent = message;
+    el.style.color = good ? "var(--green)" : "var(--yellow)";
+  }
 };
-const originalRestart=restartQuiz;
-restartQuiz=function(){
- originalRestart();
- $("registration").style.display="block";
- $("nickname").value=currentParticipant;
- $("quizbox").style.display="none";
- $("result").style.display="none";
-};</script>
-</body></html>
+
+if(db){
+  setCloudStatus("Облачная синхронизация активна.", true);
+} else {
+  setCloudStatus("Облачная база не настроена — результаты видны только на этом экране.");
+}
+
+async function saveCloudResult(name, points){
+  if(!db) return;
+  const {error} = await db.from("quiz_results").insert({participant_name: name, score: points});
+  if(error){
+    setCloudStatus("Не удалось сохранить результат: " + error.message);
+    console.error(error);
+  } else {
+    setCloudStatus("Результат сохранён в облаке.", true);
+  }
+}
+
+async function loadCloudResults(){
+  if(!db){
+    $("adminSummary").textContent = "Сначала настрой подключение Supabase.";
+    return;
+  }
+  const {data, error} = await db.from("quiz_results")
+    .select("participant_name,score,created_at")
+    .order("created_at", {ascending: false})
+    .limit(500);
+  if(error){
+    $("adminSummary").textContent = "Ошибка загрузки: " + error.message;
+    return;
+  }
+  $("resultsRows").innerHTML = "";
+  (data || []).forEach(item => {
+    const tr = document.createElement("tr");
+    const values = [item.participant_name, `${item.score}/5`, new Date(item.created_at).toLocaleString("ru-RU")];
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      td.style.padding = "9px";
+      td.style.borderBottom = "1px solid var(--line)";
+      tr.appendChild(td);
+    });
+    $("resultsRows").appendChild(tr);
+  });
+  $("adminSummary").textContent = `Всего показано результатов: ${(data || []).length}${(data || []).length === 500 ? " (последние 500)" : ""}`;
+}
+
+// Модальное окно администратора
+const openAdminModal = () => {
+  $("adminMessage").textContent = "";
+  $("adminModal").classList.add("open");
+  $("adminEmail").focus();
+};
+const closeAdminModal = () => $("adminModal").classList.remove("open");
+
+$("openAdminModalBtn").addEventListener("click", openAdminModal);
+$("closeAdminModalBtn").addEventListener("click", closeAdminModal);
+$("adminModal").addEventListener("click", e => {
+  if(e.target === $("adminModal")) closeAdminModal();
+});
+
+$("registerBtn").addEventListener("click", () => {
+  const nick = $("nickname").value.trim();
+  if(!nick){
+    $("regMessage").textContent = "Сначала введи имя или ник.";
+    return;
+  }
+  currentParticipant = nick.slice(0, 24);
+  $("registration").parentElement.style.display = "none";
+  $("quizbox").style.display = "block";
+  $("regMessage").textContent = "";
+  render();
+});
+
+$("adminBtn").addEventListener("click", async () => {
+  if(!db){
+    $("adminMessage").textContent = "Сначала настрой Supabase.";
+    return;
+  }
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+  if(!email || !password){
+    $("adminMessage").textContent = "Введи почту и пароль администратора.";
+    return;
+  }
+  $("adminBtn").disabled = true;
+  $("adminMessage").textContent = "Проверяем доступ…";
+  const {error} = await db.auth.signInWithPassword({email, password});
+  $("adminBtn").disabled = false;
+  if(error){
+    $("adminMessage").textContent = "Не удалось войти: " + error.message;
+    return;
+  }
+  const {data: me} = await db.auth.getUser();
+  const {data: adminRow, error: adminError} = await db.from("quiz_admins")
+    .select("user_id")
+    .eq("user_id", me.user.id)
+    .maybeSingle();
+  if(adminError || !adminRow){
+    $("adminMessage").textContent = "Ошибка проверки: " + (adminError?.message || "Запись администратора не найдена");
+    $("adminPanel").style.display = "none";
+    return;
+  }
+  $("openAdminModalBtn").style.display = "none";
+  $("adminLogout").style.display = "inline-block";
+  $("adminStatusBadge").style.display = "inline-block";
+  $("adminPanel").style.display = "block";
+  closeAdminModal();
+  await loadCloudResults();
+});
+
+$("adminLogout").addEventListener("click", async () => {
+  if(db) await db.auth.signOut();
+  $("adminPanel").style.display = "none";
+  $("adminLogout").style.display = "none";
+  $("adminStatusBadge").style.display = "none";
+  $("openAdminModalBtn").style.display = "inline-block";
+  $("adminPassword").value = "";
+});
+
+$("refreshResults").addEventListener("click", loadCloudResults);
+</script>
+</body>
+</html>
